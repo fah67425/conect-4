@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>connect 4</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>connect 4</h1>
+        <h2 id="status">YOUR TURN</h2>
+
+        <select id="difficulty">
+            <option value="easy">easy</option>
+            <option value="medium">medium</option>
+            <option value="hard">hard</option>
+        </select>
+
+        <select id="gamemode" onchange="changegamemode()">
+            <option value="bot">play against bot</option>
+            <option value="twoplayer">two player</option>
+        </select>
+
+        <div id="playersettings">
+            <label for="playername">playername: </label>
+            <input type="text" id="playername" placeholder="enter your name" maxlength="12">
+            <button onclick="saveplayername()">SAVE NAME</button>
+        </div>
+
+        <div id="player2setting">
+            <label for="player2name">player 2 name</label>
+            <input id="player2name" placeholder="enter player 2 name" maxlength="12">
+            <button onclick="saveplayer2name()">SAVE NAME</button> 
+        </div> 
+
+        <div id="playeravatar">Y</div>
+
+        <div id="botinfo">
+            <h3>bot opponent (connect bot)</h3>
+            <p id="botpersonality">just exploring this game...</p>
+        </div>
+
+        <div id="scoreboard">
+            <h3>scoreboard &rArr;</h3>
+            <p id="redscorelabel">You: <span id="playerscore">0</span></p>
+            <p id="yellowscorelabel">bot:<span id="botscore">0</span></p>
+            <p>draws: <span id="drawscore">0</span></p>
+        </div>
+
+        <div id="matchtime">
+            match time: <span id="timerdisplay">00:00</span>
+        </div>
+
+        <div id="movecounter">
+            moves: <span id="movecount">0</span>
+        </div>
+
+        <div id="statistics">
+            <h3>game statistics</h3>
+            <p>matches: <span id="totalmatches">0</span></p>
+            <p>your win rate: <span id="winrate">0%</span></p>
+            <p>your best streak: <span id="playerstreak">0</span></p>
+            <p>bot best streak: <span id="botstreak">0</span> </p>
+        </div>
+
+        <div id="modestatistic">
+            <h3>mode statistic</h3>
+            <div id="cont67">
+                <div class="cont67">
+                    <h4>bot mode</h4>
+                    <p>matches: <span id="botmatches">0</span></p>
+                    <p>your win rate: <span id="botwinrate">0%</span></p>
+                </div>
+
+                <div class="cont61">
+                    <h4>two player mode</h4>
+                    <p>matches: <span id="twomatches">0</span></p>
+                    <p>player 1 win rate: <span id="twoplayer1rate">0%</span></p>
+                    <p>player 2 win rate: <span id="twoplayer2rate">0%</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="difficultystatistic">
+            <h3>difficulty played</h3>
+
+            <p>easy: <span id="easycount">0 matches</span></p>
+            <p>medium: <span id="mediumcount">0 matches</span></p>
+            <p>hard: <span id="hardcount">0 matches</span></p>
+        </div>
+
+        <div id="history">
+            <h3>move history</h3>
+            <ul id="movelist"></ul>
+        </div>
+
+        <div id="turnindicator">
+            <span id="turndot"></span>
+            <span id="turnlabel">YOUR TURN</span>
+        </div>
+
+        <div id="countdown"></div>
+        <div id="board"></div>
+
+        <div id="resultscreen">
+            <h2 id="resulttitle"></h2>
+            <p id="resulttime"></p>
+            <p id="resultmoves"></p>
+            <button onclick="restartgame()">PLAY AGAIN</button>
+        </div>
+
+        <div id="savedhistory">
+            <h3>recent matches</h3>
+            <ul id="savedhistorylist"></ul>
+            <button onclick="clearmatchhistory()">CLEAR HISTORY</button>
+        </div>
+        
+        <p id="boardinfo">board size: 7 x 6</p>
+
+        <div id="buttons">
+            <button onclick="undomove()">UNDO</button>
+            <button onclick="restartgame()">RESTART</button>
+            <button id="pausebtn" onclick="togglepause()">PAUSE</button>
+            <button id="soundtoggle" onclick="togglesound()">SOUND: ON</button>
+            <button onclick="resetalldata()">RESET</button>
+        </div>
+
+        <select id="themeselector" onchange="changetheme()">
+            <option value="default">DEFAULT THEME</option>
+            <option value="light">LIGHT</option>
+            <option value="dark">DARK</option>
+            <option value="green">GREEN</option>
+        </select>
+
+        <div id="shortcuts">
+            <h3>keyboard shortcuts</h3>
+            <p>1-7: select column</p>
+            <p>P: pause / resume</p>
+            <p>R: restart match</p>
+            <p>U: undo last move</p>
+        </div>
+
+        <div id="difficultyperformance">
+            <h3>your difficulty performance</h3>
+
+            <p>easy mode win rate: <span id="easywinrate">0%</span></p>
+            <p>medium mode win rate: <span id="mediumwinrate">0%</span></p>
+            <p>hard mode win rate: <span id="hardwinrate">0%</span></p>
+        </div>
+
+        <div id="winratechart">
+            <h3>win rate comparison</h3>
+
+            <div class="chartrow">
+                <span>easy</span>
+                <div class="charttrack">
+                    <div id="easybar" class="chartbar"></div>
+                </div>
+                <span id="easybarlabel">0%</span>
+            </div>
+
+            <div class="chartrow">
+                <span>medium</span>
+                <div class="charttrack">
+                    <div id="mediumbar" class="chartbar"></div>
+                </div>
+                <span id="mediumbarlabel">0%</span>
+            </div>
+
+            <div class="chartrow">
+                <span>hard</span>
+                <div class="charttrack">
+                    <div id="hardbar" class="chartbar"></div>
+                </div>
+                <span id="hardbarlabel">0%</span>
+            </div>
+        </div>
+
+        <div id="achievments">
+            <h2>achievment</h2>
+            <p id="achievmentprogress">0 / 3 unlocked</p>
+            
+            <div class="achievmentprogresstrack">
+                <div id="achievmentprogressbar"></div>
+            </div>
+
+            <div id="achievmenttoast" class="hidden">
+                <strong>achievment unlocked!</strong>
+                <p id="achievmenttoastname"></p>
+            </div>
+
+            <div id="achievmentlist"></div>
+        </div>
+
+        <section id="replaysection">
+            <h2>match replay</h2>
+
+            <p id="replaystatus">select a match to replay</p>
+
+            <div id="replayboard"></div>
+
+            <div class="replaycontrols">
+                <button onclick="previousreplaymove()">previous</button>
+                <button onclick="nextreplaymove()">next</button>
+                <button onclick="startreplay()">restart replay</button>
+            </div>
+
+            <p id="replaymoveinfo">move 0</p>
+        </section>
+
+        <div id="confetticontainer"></div>
+
+        <script src="main.js"></script>
+    </body>
+</html>

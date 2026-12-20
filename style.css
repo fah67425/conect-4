@@ -1,0 +1,525 @@
+body {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    text-align: center;
+    background: lightgray;
+    overflow: auto;
+}
+
+p {
+    font-family: Arial;
+}
+
+body.default {
+    background: lightgray;
+}
+
+body.light {
+    background: white;
+}
+
+body.dark {
+    background: rgba(10, 10, 10, 0.493);
+    color: white;
+}
+
+body.green {
+    background: green;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(7, 55px);
+    gap: 6px;
+    background: #1557c0;
+    padding: 10px;
+    width: max-content;
+    margin: 10px auto;
+    border-radius: 10px;
+}
+
+.cell {
+    width: 55px;
+    height: 55px;
+    background: rgba(255, 255, 255, 0.61);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.red {
+    background: red;
+}
+
+.yellow {
+    background: yellow;
+}
+
+button {
+    padding: 10px 25px;
+    border-radius: 13px;
+    border: 2px solid brown;
+    background: black;
+    color: lightseagreen;
+    transition: 0.4s;
+    width: 100px;
+}
+
+button:hover {
+    background: white;
+    color: black;
+    cursor: pointer;
+    transform: translateY(-6px);
+}
+
+#scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-weight: bolder;
+}
+
+#scoreboard p {
+    background: black;
+    color: lightseagreen;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+select {
+    border-radius: 10px;
+    padding: 10px;
+    margin: 5px;
+    background: black;
+    color: lightseagreen;
+}
+
+.cell:hover {
+    opacity: 0.5;
+    transform: scale(1.1);
+}
+
+#history {
+    background: black;
+    width: 250px;
+    margin: 10px auto;
+    padding: 10px;
+    margin-right: -10px;
+    border-radius: 41px;
+    color: lightseagreen;
+    position: absolute;
+    right: 40px;
+    top: 200px;
+}
+
+#movelist li {
+    padding: 6px;
+    border-bottom: 1px solid black;
+    color: lightseagreen;
+}
+
+.winner {
+    outline: 4px solid #22c55e;
+    animation: winnerpulse 0.7s infinite alternate;
+}
+
+@keyframes winnerpulse {
+    from {
+        transform: scale(1);
+    } to {
+        transform: scale(1.12);
+    }
+}
+
+#buttons {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    bottom: 40px;
+    gap: 10px;
+    margin-left: 10px;
+}
+
+#botinfo {
+
+    background: black;
+    color: lightseagreen;
+    width: 250px;
+    margin: 10px auto;
+    margin-right: -10px;
+    padding: 10px;
+    border-radius: 41px;
+    position: absolute;
+    right: 40px;
+    top: 40px;
+}
+
+#botinfo h3 {
+    margin-bottom: 5px;
+}
+
+#botpersonality {
+    color: #7c7c7c;
+    font-size: large;
+}
+
+.thinking::after {
+    content: "";
+    animation: dots 1.2s infinite;
+}
+
+@keyframes dots {
+    0% {
+        content: "";
+    }
+    33% {
+        content: ".";
+    }
+    66% {
+        content: "..";
+    }
+    100% {
+        content: "...";
+    }
+}
+
+#cont67 {
+    display: flex;
+}
+
+#modestatistic {
+    background: black;
+    color: lightseagreen;
+    width: 230px;
+    position: absolute;
+    left: 185px;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 41px;
+    top: 20px;
+}
+
+#statistics {
+    background: black;
+    width: 150px;
+    margin: 10px auto;
+    padding: 6px;
+    border-radius: 41px;
+    position: absolute;
+    margin-left: 10px;
+    top: 40px;
+    font-size: 15px;
+    color: lightseagreen;
+}
+
+#statistics p {
+    margin: 8px;
+}
+
+#movecounter {
+    background: black;
+    
+    margin-left: 10px;
+    position: absolute;
+    top: 270px;
+    
+    border-radius: 10px;
+    color: lightseagreen;
+    width: 250px;
+    padding: 12px;
+}
+
+#playeravatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgb(133, 141, 179);
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: black;
+    font-weight: bold;
+    position: absolute;
+    left: 460px;
+    top: 130px;
+    padding: 8px;
+}
+
+#themeselector {
+    position: absolute;
+    left: 170px;
+    bottom: 30px;
+}
+
+#boardinfo {
+    margin: -5px;
+    margin-bottom: 10px;
+}
+
+#countdown {
+    font-size: 20px;
+}
+
+#turnindicator {
+    position: absolute;
+    left: 20px;
+    top: 48%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-weight: bold;
+    background: lightsteelblue;
+    border: 4px solid rgba(255, 0, 0, 0.534);
+    width: 202px;
+    border-radius: 10px;
+    padding: 16px 32px;
+}
+
+#turndot {
+    width: 12px;
+    height: 12px;
+    background: red;
+    border-radius: 50%;
+}
+
+#resultscreen {
+    position: absolute;
+    width: 60%;
+    height: 50%;
+    background: purple;
+    top: 25%;
+    left: 20%;
+    border-radius: 30px;
+    display: none;
+    color: lightseagreen;
+}
+
+@keyframes victory {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.25);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes defeat {
+    0% {
+        transform: translateX(-10px);
+    }
+    25% {
+        transform: translateX(10px);
+    }
+    50% {
+        transform: translateX(-10px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.playerwin {
+    animation: victory 2s ease;
+    color: lightgreen;
+}
+
+.botwin {
+    animation: defeat 2s ease;
+    color: lightcoral;
+}
+
+#confetticontainer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 13;
+}
+
+.confetti {
+    position: absolute;
+    top: -15px;
+    width: 9px;
+    height: 14px;
+    animation: confettifall 5s linear forwards;
+}
+
+@keyframes confettifall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+#savedhistory {
+    position: absolute;
+    bottom: -270px;
+}
+
+#player2setting {
+    position: absolute;
+    left: 31%;
+    border-radius: 10px;
+    top: 50%;
+    background: purple;
+    color: white;
+    padding: 30px 16px;
+    display: none;
+    height: 90px;
+    font-size: 21px;
+}
+
+#difficultystatistic {
+    background: black;
+    color: lightseagreen;
+    font-size: 13px;
+    width: 150px;
+    right: 310px;
+    position: absolute;
+    top: 10px;
+    padding: 4px 8px;
+    border-radius: 41px;
+}
+
+#difficultyperformance {
+    position: absolute;
+    left: 150px;
+    bottom: 150px;
+    background: black;
+    color: lightseagreen;
+    padding: 4px 8px;
+    font-size: 13px;
+    
+    border-radius: 41px;
+}
+
+#winratechart {
+    position: absolute;
+    left: 38%;
+    bottom: -405px;
+    width: 280px;
+    max-width: 90%;
+    margin: 20px auto;
+    background: black;
+    padding: 15px;
+    border-radius: 10px;
+    color: lightseagreen;
+}
+
+.chartrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.charttrack {
+    flex: 1;
+    height: 12px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.chartbar {
+    width: 0%;
+    height: 100%;
+    background: darkgreen;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+#achievments {
+    position: absolute;
+    bottom: -950px;
+    left: 140px;
+    display: grid;
+    gap: 8px;
+}
+
+.achievement {
+    padding: 10px;
+    border: 3px solid #888;
+    border-radius: 10px;
+}
+
+.achievement.locked {
+    opacity: 0.4;
+}
+
+#achievmenttoast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    letter-spacing: 2px;
+    background: #222;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    z-index: 1000;
+    min-width: 180px;
+    border: 3px solid gold;
+}
+
+.hidden {
+    display: none;
+}
+
+.achievmentprogresstrack {
+    width: 100%;
+    height: 12px;
+    background: #88888840;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0 20px;
+}
+
+#achievmentprogressbar {
+    width: 0;
+    height: 100%;
+    background: #28a745;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.achievment strong {
+    font-size: 11px;
+}
+
+#replaysection {
+    position: absolute;
+    right: 470px;
+    bottom: -650px;
+}
+
+#replayboard {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    background: #1455a0;
+    padding: 8px;
+    border-radius: 10px;
+    max-width: 420px;
+}
+
+.replaycell.red {
+    background: #e53935;
+}
+
+.replaycell.yellow {
+    background: #fdd835;
+}
+
+.replaycontrols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
