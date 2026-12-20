@@ -2,7 +2,7 @@
 
 A browser-based Connect 4 game where you can challenge an AI opponent or play against another person locally.
 
-**Play online:** link.com
+**Play online:** https://fah67425.github.io/conect-4/
 
 ## How to Play
 
